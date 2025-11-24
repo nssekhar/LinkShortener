@@ -1,4 +1,6 @@
-import { type Link, type InsertLink } from "@shared/schema";
+import { links, type Link, type InsertLink } from "@shared/schema";
+import { db } from "./db";
+import { eq, sql } from "drizzle-orm";
 
 export interface IStorage {
   getAllLinks(): Promise<Link[]>;
@@ -75,10 +77,6 @@ export class MemStorage implements IStorage {
   }
 }
 
-/*
-// DatabaseStorage - Uncomment when switching to Neon database
-// Add these imports at the top: import { links } from "@shared/schema"; import { db } from "./db"; import { eq, sql } from "drizzle-orm";
-
 export class DatabaseStorage implements IStorage {
   async getAllLinks(): Promise<Link[]> {
     return await db.select().from(links).orderBy(sql`${links.createdAt} DESC`);
@@ -138,10 +136,6 @@ export class DatabaseStorage implements IStorage {
     return result;
   }
 }
-*/
 
-// Using in-memory storage for now - switch to DatabaseStorage when Neon DB is configured
-export const storage = new MemStorage();
-
-// To use Neon database later, uncomment the line below and comment the line above:
-// export const storage = new DatabaseStorage();
+// Using Neon database storage
+export const storage = new DatabaseStorage();
